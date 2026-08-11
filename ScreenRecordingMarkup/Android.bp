@@ -1,0 +1,63 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+package {
+    default_applicable_licenses: ["frameworks_base_packages_SystemUI_license"],
+}
+
+android_app {
+    name: "SystemUI-ScreenRecordingMarkup",
+    defaults: [
+        "platform_app_defaults",
+        "SystemUI_compile_dagger",
+    ],
+    srcs: [
+        "src/main/**/*.kt",
+        "src/main/**/*.java",
+    ],
+    static_libs: [
+        "com.android.systemui.screencapture.record.markup.aidl_api",
+        "androidx.ink_ink-authoring",
+        "androidx.ink_ink-authoring-compose",
+        "androidx.ink_ink-brush",
+        "androidx.ink_ink-nativeloader",
+        "androidx.ink_ink-rendering",
+        "androidx.ink_ink-storage",
+        "androidx.ink_ink-strokes",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel",
+        "kotlinx_coroutines_android",
+        "androidx.compose.material3_material3",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.graphics_graphics-core",
+        "com.android.systemui.lifecycle_api",
+        "androidx.activity_activity",
+        "//frameworks/libs/systemui:tracinglib-platform",
+        "dagger2",
+        "jsr330",
+    ],
+    enable_ksp: true,
+    resource_dirs: ["src/res"],
+    use_resource_processor: true,
+    use_embedded_native_libs: true,
+    platform_apis: true,
+    system_ext_specific: true,
+    certificate: "platform",
+    privileged: true,
+    kotlincflags: ["-Xjvm-default=all"],
+}
